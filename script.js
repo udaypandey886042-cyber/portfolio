@@ -12,7 +12,7 @@
   const WHATSAPP_NUMBER = '918860423347';
   const CONTACT_EMAIL = 'klicksyte.in@gmail.com';
   // Paste your real Web3Forms Access Key from https://web3forms.com/ (for klicksyte.in@gmail.com)
-  const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+  const WEB3FORMS_ACCESS_KEY = 'dc54d605-4b15-4e91-a461-ad18f4592021';
 
   // ---- Year ----
   const yearEl = document.getElementById('yearNow');
