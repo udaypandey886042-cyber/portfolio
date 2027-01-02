@@ -673,7 +673,6 @@ button { font-family: inherit; }
   left: 50%;
   transform: translateX(-50%);
   width: min(1240px, calc(100% - 40px));
-  padding-right: 152px;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -840,6 +839,43 @@ button { font-family: inherit; }
 }
 .fact-tile a:hover { text-decoration: underline; }
 
+/* ---------------- Country Currency Switcher ---------------- */
+.currency-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 26px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+.curr-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+.curr-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.curr-btn.active {
+  background: #ffffff;
+  color: #0b0b0d;
+  border-color: #ffffff;
+  box-shadow: 0 8px 22px -6px rgba(255, 255, 255, 0.35);
+}
+
 /* ---------------- Services Bento (Matte Black Band) ---------------- */
 .services-bento {
   display: grid;
@@ -915,10 +951,42 @@ button { font-family: inherit; }
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.price-block span {
-  font-size: 0.82rem;
-  opacity: 0.65;
+.price-block span,
+.price-block .cut-price {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ef4444;
   text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 1;
+}
+.card-white .price-block .cut-price {
+  color: #dc2626;
+}
+
+.safe-badge {
+  background: rgba(22, 163, 74, 0.16) !important;
+  color: #22c55e !important;
+  border-color: rgba(34, 197, 94, 0.45) !important;
+}
+.card-white .safe-badge {
+  background: rgba(22, 163, 74, 0.12) !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.35) !important;
+}
+
+.btn-safe {
+  background: linear-gradient(145deg, #22c55e 0%, #15803d 100%);
+  color: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 12px 28px -8px rgba(22, 163, 74, 0.5);
+}
+.btn-safe:hover {
+  background: linear-gradient(145deg, #16a34a 0%, #166534 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 36px -8px rgba(22, 163, 74, 0.65);
 }
 
 .service-card ul {
@@ -1391,7 +1459,68 @@ button { font-family: inherit; }
 }
 .mini-row a:hover, .inline-policy-light:hover { text-decoration: underline; }
 
-/* Enquiry Form (Crisp White Card, Black Ink) */
+/* Fiverr Order Card (Replaces Enquiry Form) */
+.fiverr-order-card {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fiverr-order-card .form-head h3 {
+  margin-top: 14px;
+}
+
+.fiverr-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.f-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-dark);
+}
+
+.f-num {
+  font-family: var(--font-poster);
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink-dark);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.f-step strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink-dark);
+  margin-bottom: 3px;
+}
+
+.f-step p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-dark-muted);
+}
+
+.fiverr-policy-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.85rem;
+  color: var(--ink-dark-muted);
+}
 .enquiry-form {
   padding: 38px;
   display: flex;
@@ -1509,7 +1638,6 @@ button { font-family: inherit; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px;
-  padding-right: 152px;
 }
 .footer-brand {
   display: flex;
