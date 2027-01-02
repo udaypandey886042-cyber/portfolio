@@ -9,8 +9,9 @@
   // ---- Configuration ----
   const FRAME_COUNT = 96;
   const FRAME_PATH = (i) => `assets/frames/ezgif-frame-${String(i).padStart(3, '0')}.jpg`;
-  // Replace '#fiverr-profile' with your live Fiverr profile or gig URL when ready
-  const FIVERR_PROFILE_URL = '#fiverr-profile';
+  const WHATSAPP_NUMBER = '918860423347';
+  const CONTACT_EMAIL = 'klicksyte.in@gmail.com';
+  const WEB3FORMS_ACCESS_KEY = 'dc54d605-4b15-4e91-a461-ad18f4592021';
 
   // ---- Year ----
   const yearEl = document.getElementById('yearNow');
@@ -412,12 +413,114 @@
     }
   });
 
-  // ---- Wire Fiverr CTA Links ----
-  document.querySelectorAll('[data-fiverr-link]').forEach((link) => {
-    link.setAttribute('href', FIVERR_PROFILE_URL);
-    if (FIVERR_PROFILE_URL.startsWith('http')) {
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener');
+  // ---- Quick-Select Service -> Scroll to Fill-Up Form ----
+  const serviceSelect = document.getElementById('enqService');
+  document.querySelectorAll('[data-select-service]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.getAttribute('data-select-service');
+      if (serviceSelect && value) {
+        const exists = Array.from(serviceSelect.options).some((o) => o.value === value);
+        if (!exists) {
+          const opt = new Option(value, value);
+          serviceSelect.add(opt);
+        }
+        serviceSelect.value = value;
+      }
+      document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => document.getElementById('enqName')?.focus({ preventScroll: true }), 550);
+    });
+  });
+
+  // ---- File Upload Hint ----
+  const fileInput = document.getElementById('enqFiles');
+  const fileHint = document.getElementById('fileHint');
+  fileInput?.addEventListener('change', () => {
+    if (!fileHint) return;
+    const count = fileInput.files?.length || 0;
+    if (count === 0) {
+      fileHint.textContent = 'Upload images, PDFs, or brand assets to include with your brief.';
+    } else {
+      const names = Array.from(fileInput.files).map((f) => f.name).join(', ');
+      fileHint.textContent = `${count} file(s) attached: ${names}`;
+    }
+  });
+
+  // ---- Fill-Up Form (Web3Forms + WhatsApp +91 8860423347) ----
+  const enquiryForm = document.getElementById('enquiryForm');
+  const web3Input = document.getElementById('web3AccessKey');
+  const formStatus = document.getElementById('formStatus');
+  const submitBtn = document.getElementById('submitBtn');
+  const whatsappSendBtn = document.getElementById('whatsappSendBtn');
+
+  if (web3Input) web3Input.value = WEB3FORMS_ACCESS_KEY;
+
+  const showStatus = (type, msg) => {
+    if (!formStatus) return;
+    formStatus.className = `form-status ${type}`;
+    formStatus.textContent = msg;
+  };
+
+  const buildWhatsAppMessage = () => {
+    const name = document.getElementById('enqName')?.value.trim() || '';
+    const phone = document.getElementById('enqPhone')?.value.trim() || '';
+    const email = document.getElementById('enqEmail')?.value.trim() || '';
+    const service = document.getElementById('enqService')?.value || 'General Project';
+    const message = document.getElementById('enqMessage')?.value.trim() || '';
+    const files = fileInput?.files?.length
+      ? Array.from(fileInput.files).map((f) => f.name).join(', ')
+      : 'None';
+    return `Hi Uday (klicksyte.in), I want to start work!\n\n• Name: ${name}\n• Phone: ${phone}\n• Email: ${email}\n• Website Type: ${service}\n• Design Thoughts: ${message}\n• Files: ${files}`;
+  };
+
+  whatsappSendBtn?.addEventListener('click', () => {
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  enquiryForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('enqName')?.value.trim();
+    const phone = document.getElementById('enqPhone')?.value.trim();
+    const email = document.getElementById('enqEmail')?.value.trim();
+    const service = document.getElementById('enqService')?.value;
+    const message = document.getElementById('enqMessage')?.value.trim();
+    const policyOk = document.getElementById('enqPolicy')?.checked;
+
+    if (!name || !phone || !email || !service || !message) {
+      showStatus('error', 'Please fill in your name, phone, email, website type, and design thoughts.');
+      return;
+    }
+    if (!policyOk) {
+      showStatus('error', 'Please accept the Privacy Policy & Project Terms to continue.');
+      return;
+    }
+
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending…</span>';
+
+    try {
+      const formData = new FormData(enquiryForm);
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        showStatus('success', `Thank you, ${name}! Your project brief & files have been sent to ${CONTACT_EMAIL}. Opening WhatsApp (+91 8860423347) so we can start right away!`);
+        enquiryForm.reset();
+        if (fileHint) fileHint.textContent = 'Upload images, PDFs, or brand assets to include with your brief.';
+        const cb = document.getElementById('enqPolicy');
+        if (cb) cb.checked = true;
+      } else {
+        showStatus('error', data.message || 'Could not send email right now. Please click Send via WhatsApp (+91 8860423347).');
+      }
+    } catch {
+      showStatus('error', 'Network error while submitting. Please send directly via WhatsApp (+91 8860423347).');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
     }
   });
 
@@ -476,6 +579,12 @@
       if (priceEl) priceEl.textContent = tier.price;
       if (marketEl) marketEl.textContent = tier.market;
       if (saveEl) saveEl.textContent = tier.save;
+      const btn = card.querySelector('.service-select-btn');
+      const titleEl = card.querySelector('h3');
+      if (btn && titleEl) {
+        const num = String(idx + 1).padStart(2, '0');
+        btn.setAttribute('data-select-service', `${num}. ${titleEl.textContent.trim()} (${tier.price})`);
+      }
     });
   };
 
