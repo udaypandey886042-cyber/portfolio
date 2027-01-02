@@ -9,10 +9,8 @@
   // ---- Configuration ----
   const FRAME_COUNT = 96;
   const FRAME_PATH = (i) => `assets/frames/ezgif-frame-${String(i).padStart(3, '0')}.jpg`;
-  const WHATSAPP_NUMBER = '918860423347';
-  const CONTACT_EMAIL = 'klicksyte.in@gmail.com';
-  // Paste your real Web3Forms Access Key from https://web3forms.com/ (for klicksyte.in@gmail.com)
-  const WEB3FORMS_ACCESS_KEY = 'dc54d605-4b15-4e91-a461-ad18f4592021';
+  // Replace '#fiverr-profile' with your live Fiverr profile or gig URL when ready
+  const FIVERR_PROFILE_URL = '#fiverr-profile';
 
   // ---- Year ----
   const yearEl = document.getElementById('yearNow');
@@ -414,102 +412,75 @@
     }
   });
 
-  // ---- Quick-Select Service -> Scroll to Enquiry ----
-  const serviceSelect = document.getElementById('enqService');
-  document.querySelectorAll('[data-select-service]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const value = btn.getAttribute('data-select-service');
-      if (serviceSelect && value) serviceSelect.value = value;
-      document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => document.getElementById('enqName')?.focus({ preventScroll: true }), 550);
+  // ---- Wire Fiverr CTA Links ----
+  document.querySelectorAll('[data-fiverr-link]').forEach((link) => {
+    link.setAttribute('href', FIVERR_PROFILE_URL);
+    if (FIVERR_PROFILE_URL.startsWith('http')) {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener');
+    }
+  });
+
+  // ---- Country Currency Switcher (USA | Canada | UK | Europe | Australia) ----
+  const CURRENCY_TIERS = {
+    USD: [
+      { price: '$199 – $399',   market: 'Agency Rate: $450 – $750',   save: '✓ Safe · Save $250+' },
+      { price: '$649 – $799',   market: 'Agency Rate: $1,100 – $1,500', save: '✓ Safe · Save $450+' },
+      { price: '$699 – $1,099', market: 'Agency Rate: $1,350 – $1,950', save: '✓ Safe · Save $650+' },
+      { price: '$899 – $1,299', market: 'Agency Rate: $1,650 – $2,400', save: '✓ Most Popular' },
+      { price: '$1,199 – $1,799', market: 'Agency Rate: $2,200 – $3,200', save: '✓ Safe · Save $1,000+' }
+    ],
+    CAD: [
+      { price: 'CA$285 – CA$575',   market: 'Agency Rate: CA$650 – CA$1,080',  save: '✓ Safe · Save CA$365+' },
+      { price: 'CA$935 – CA$1,149', market: 'Agency Rate: CA$1,585 – CA$2,160', save: '✓ Safe · Save CA$650+' },
+      { price: 'CA$999 – CA$1,579', market: 'Agency Rate: CA$1,945 – CA$2,810', save: '✓ Safe · Save CA$945+' },
+      { price: 'CA$1,295 – CA$1,869', market: 'Agency Rate: CA$2,375 – CA$3,455', save: '✓ Most Popular' },
+      { price: 'CA$1,725 – CA$2,589', market: 'Agency Rate: CA$3,165 – CA$4,610', save: '✓ Safe · Save CA$1,440+' }
+    ],
+    GBP: [
+      { price: '£159 – £315',   market: 'Agency Rate: £355 – £595',   save: '✓ Safe · Save £195+' },
+      { price: '£515 – £635',   market: 'Agency Rate: £870 – £1,185', save: '✓ Safe · Save £355+' },
+      { price: '£549 – £869',   market: 'Agency Rate: £1,065 – £1,540', save: '✓ Safe · Save £515+' },
+      { price: '£709 – £1,029', market: 'Agency Rate: £1,305 – £1,895', save: '✓ Most Popular' },
+      { price: '£949 – £1,419', market: 'Agency Rate: £1,739 – £2,529', save: '✓ Safe · Save £790+' }
+    ],
+    EUR: [
+      { price: '€189 – €379',   market: 'Agency Rate: €429 – €715',   save: '✓ Safe · Save €240+' },
+      { price: '€615 – €759',   market: 'Agency Rate: €1,045 – €1,425', save: '✓ Safe · Save €430+' },
+      { price: '€665 – €1,045', market: 'Agency Rate: €1,285 – €1,855', save: '✓ Safe · Save €620+' },
+      { price: '€855 – €1,235', market: 'Agency Rate: €1,565 – €2,280', save: '✓ Most Popular' },
+      { price: '€1,139 – €1,709', market: 'Agency Rate: €2,090 – €3,040', save: '✓ Safe · Save €950+' }
+    ],
+    AUD: [
+      { price: 'A$305 – A$615',   market: 'Agency Rate: A$695 – A$1,155',  save: '✓ Safe · Save A$390+' },
+      { price: 'A$999 – A$1,229', market: 'Agency Rate: A$1,695 – A$2,310', save: '✓ Safe · Save A$695+' },
+      { price: 'A$1,075 – A$1,689', market: 'Agency Rate: A$2,079 – A$2,999', save: '✓ Safe · Save A$1,000+' },
+      { price: 'A$1,385 – A$1,999', market: 'Agency Rate: A$2,540 – A$3,695', save: '✓ Most Popular' },
+      { price: 'A$1,845 – A$2,769', market: 'Agency Rate: A$3,389 – A$4,929', save: '✓ Safe · Save A$1,540+' }
+    ]
+  };
+
+  const currButtons = document.querySelectorAll('.curr-btn');
+  const pkgCards = document.querySelectorAll('[data-pkg-index]');
+
+  const applyCurrency = (code) => {
+    const tiers = CURRENCY_TIERS[code] || CURRENCY_TIERS.USD;
+    currButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.currency === code));
+    pkgCards.forEach((card) => {
+      const idx = Number(card.dataset.pkgIndex);
+      const tier = tiers[idx];
+      if (!tier) return;
+      const priceEl = card.querySelector('[data-pkg-price]');
+      const marketEl = card.querySelector('[data-pkg-market]');
+      const saveEl = card.querySelector('[data-pkg-save]');
+      if (priceEl) priceEl.textContent = tier.price;
+      if (marketEl) marketEl.textContent = tier.market;
+      if (saveEl) saveEl.textContent = tier.save;
     });
-  });
-
-  // ---- Enquiry Form (Web3Forms + WhatsApp) ----
-  const enquiryForm = document.getElementById('enquiryForm');
-  const web3Input = document.getElementById('web3AccessKey');
-  const formStatus = document.getElementById('formStatus');
-  const submitBtn = document.getElementById('submitBtn');
-  const whatsappSendBtn = document.getElementById('whatsappSendBtn');
-
-  if (web3Input) web3Input.value = WEB3FORMS_ACCESS_KEY;
-
-  const showStatus = (type, msg) => {
-    if (!formStatus) return;
-    formStatus.className = `form-status ${type}`;
-    formStatus.textContent = msg;
   };
 
-  const buildWhatsAppMessage = () => {
-    const name = document.getElementById('enqName')?.value.trim() || '';
-    const phone = document.getElementById('enqPhone')?.value.trim() || '';
-    const email = document.getElementById('enqEmail')?.value.trim() || '';
-    const service = document.getElementById('enqService')?.value || 'General Enquiry';
-    const message = document.getElementById('enqMessage')?.value.trim() || '';
-    return `Hi Uday (klicksyte.in), I want to start a project!\n\n• Name: ${name}\n• Phone: ${phone}\n• Email: ${email}\n• Package: ${service}\n• Details: ${message}`;
-  };
-
-  whatsappSendBtn?.addEventListener('click', () => {
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`;
-    window.open(url, '_blank', 'noopener');
-  });
-
-  enquiryForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const name = document.getElementById('enqName')?.value.trim();
-    const phone = document.getElementById('enqPhone')?.value.trim();
-    const email = document.getElementById('enqEmail')?.value.trim();
-    const service = document.getElementById('enqService')?.value;
-    const message = document.getElementById('enqMessage')?.value.trim();
-    const policyOk = document.getElementById('enqPolicy')?.checked;
-
-    if (!name || !phone || !email || !service || !message) {
-      showStatus('error', 'Please fill in all required fields before sending your enquiry.');
-      return;
-    }
-    if (!policyOk) {
-      showStatus('error', 'Please accept the Privacy Policy & Project Terms to continue.');
-      return;
-    }
-
-    // If Web3Forms key is not configured yet, guide gracefully & offer instant WhatsApp/email
-    if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('New Enquiry — ' + service)}&body=${encodeURIComponent(buildWhatsAppMessage())}`;
-      showStatus(
-        'info',
-        'Web3Forms key is ready to activate: paste your free access key from web3forms.com into script.js (WEB3FORMS_ACCESS_KEY). Opening WhatsApp/Email fallback now…'
-      );
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppMessage())}`, '_blank', 'noopener');
-      setTimeout(() => { window.location.href = mailto; }, 500);
-      return;
-    }
-
-    const originalHTML = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span>Sending…</span>';
-
-    try {
-      const formData = new FormData(enquiryForm);
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      });
-      const data = await res.json();
-
-      if (res.ok && data.success) {
-        showStatus('success', `Thank you, ${name}! Your enquiry has been sent to ${CONTACT_EMAIL}. Uday will reach out shortly.`);
-        enquiryForm.reset();
-        const cb = document.getElementById('enqPolicy');
-        if (cb) cb.checked = true;
-      } else {
-        showStatus('error', data.message || 'Could not send enquiry right now. Please try WhatsApp below.');
-      }
-    } catch {
-      showStatus('error', 'Network error while submitting. Please send directly via WhatsApp (+91 8860423347).');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalHTML;
-    }
+  currButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyCurrency(btn.dataset.currency));
   });
 
   // ---- Scroll Reveal Observer ----
