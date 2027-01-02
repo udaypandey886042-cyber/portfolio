@@ -673,6 +673,7 @@ button { font-family: inherit; }
   left: 50%;
   transform: translateX(-50%);
   width: min(1240px, calc(100% - 40px));
+  padding-right: 152px;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -947,23 +948,35 @@ button { font-family: inherit; }
 }
 .price-block strong {
   display: block;
-  font-size: 1.45rem;
-  font-weight: 800;
+  font-size: 1.75rem;
+  font-weight: 900;
   letter-spacing: -0.02em;
+  color: #22c55e;
+  text-shadow: 0 4px 18px rgba(34, 197, 94, 0.28);
+}
+.card-white .price-block strong {
+  color: #15803d;
+  text-shadow: none;
 }
 .price-block span,
 .price-block .cut-price {
   display: inline-block;
-  margin-top: 4px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #ef4444;
+  margin-top: 8px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ff4d4d;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
   text-decoration: line-through;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 2.5px;
   opacity: 1;
 }
 .card-white .price-block .cut-price {
   color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  border-color: rgba(220, 38, 38, 0.3);
 }
 
 .safe-badge {
@@ -1459,7 +1472,116 @@ button { font-family: inherit; }
 }
 .mini-row a:hover, .inline-policy-light:hover { text-decoration: underline; }
 
-/* Fiverr Order Card (Replaces Enquiry Form) */
+.enquiry-form {
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form-head h3 {
+  margin: 0;
+  font-family: var(--font-poster);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--ink-dark);
+}
+.form-head p {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-dark-muted);
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(14, 14, 17, 0.18);
+  background: #ffffff;
+  color: var(--ink-dark);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #0b0b0d;
+  box-shadow: 0 0 0 3px rgba(11, 11, 13, 0.1);
+}
+.file-input {
+  padding: 10px 12px !important;
+  border-style: dashed !important;
+  background: #f8fafc !important;
+}
+.file-hint {
+  font-size: 0.8rem;
+  color: var(--ink-dark-muted);
+}
+.policy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-dark-muted);
+}
+.policy-check input {
+  width: 16px; height: 16px;
+  margin-top: 2px;
+  accent-color: #0b0b0d;
+}
+.inline-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: inherit;
+}
+.form-status {
+  display: none;
+  padding: 12px 15px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.form-status.success {
+  display: block;
+  background: #15803d;
+  color: #ffffff;
+}
+.form-status.error {
+  display: block;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #991b1b;
+}
+.form-status.info {
+  display: block;
+  background: rgba(14, 14, 17, 0.08);
+  border: 1px solid rgba(14, 14, 17, 0.22);
+  color: var(--ink-dark);
+}
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Fiverr Order Card */
 .fiverr-order-card {
   padding: 38px;
   display: flex;
@@ -1638,6 +1760,7 @@ button { font-family: inherit; }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 18px;
+  padding-right: 152px;
 }
 .footer-brand {
   display: flex;
