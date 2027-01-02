@@ -50,9 +50,8 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#enquiry" class="btn btn-dark btn-sm" data-cursor="ENQUIRE">
-          <span>Enquire Now</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        <a href="#fiverr-profile" class="btn btn-dark btn-sm" data-fiverr-link data-cursor="FIVERR">
+          <span>Order via Fiverr ↗</span>
         </a>
         <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -66,7 +65,7 @@
       <a href="#about" class="mobile-link">About Founder</a>
       <a href="#services" class="mobile-link">Services</a>
       <a href="#work" class="mobile-link">Our Work</a>
-      <a href="#enquiry" class="mobile-link">Enquire Now</a>
+      <a href="#enquiry" class="mobile-link">Order via Fiverr</a>
       <button type="button" class="mobile-link mobile-policy-btn" data-open-policy>Privacy Policy &amp; Terms</button>
     </div>
   </header>
@@ -102,9 +101,8 @@
           </p>
 
           <div class="hero-cta-row reveal-hero">
-            <a href="#enquiry" class="btn btn-light btn-lg" data-cursor="START">
-              <span>Enquire Now</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <a href="#fiverr-profile" class="btn btn-light btn-lg" data-fiverr-link data-cursor="FIVERR">
+              <span>Order via Fiverr ↗</span>
             </a>
             <a href="#work" class="btn btn-outline-light btn-lg" data-cursor="WORK">
               <span>Explore Our Work</span>
@@ -164,7 +162,7 @@
                 With 2+ years of specialized experience in modern web design, interactive UI/UX, and scroll-driven 3D motion, I help ambitious brands, e-commerce stores, and service businesses stand out online with websites that look unforgettable and convert visitors into paying customers.
               </p>
               <p>
-                While traditional agencies take weeks or months to deliver bloated, slow-loading templates, my approach combines clean visual hierarchy, precision typography, fluid motion transitions, and direct lead-capture systems (WhatsApp, instant booking, and smart checkout flows)—delivered in a rapid <strong>2–3 day turnaround</strong>.
+                While traditional agencies take weeks or months to deliver bloated, slow-loading templates, my approach combines clean visual hierarchy, precision typography, fluid motion transitions, and direct conversion flows (instant booking, smart checkout, and automated lead routing)—delivered in a rapid <strong>2–3 day turnaround</strong>.
               </p>
               <p class="mb-0">
                 Every project is personally led and refined by me from concept to live deployment, ensuring your brand gets a fast, 100% mobile-responsive digital flagship built to sell.
@@ -185,12 +183,12 @@
                 <strong>2–3 Days Express</strong>
               </div>
               <div class="fact-tile">
-                <small>Email</small>
-                <a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a>
+                <small>Ordering</small>
+                <strong>Exclusively via Fiverr</strong>
               </div>
               <div class="fact-tile">
-                <small>Phone / WhatsApp</small>
-                <a href="https://wa.me/918860423347" target="_blank" rel="noopener">+91 8860423347</a>
+                <small>After-Care</small>
+                <strong>5 Revisions · 2 Mo Care</strong>
               </div>
               <div class="fact-tile">
                 <small>Focus</small>
@@ -211,113 +209,122 @@
             Engineered for Speed, <em>Aesthetics &amp; Revenue.</em>
           </h2>
           <p class="section-desc ink-light-muted">
-            Every build undergoes our signature <strong>5-round design polish</strong> and launches in just <strong>2–3 days</strong>—priced <strong>₹2,000–₹3,000+ below standard agency rates</strong> with zero compromise on craft.
+            Every build undergoes our signature <strong>5-round design polish</strong> and launches in just <strong>2–3 days</strong>—priced <strong>25–30% below standard agency rates</strong> with zero compromise on craft.
           </p>
+
+          <!-- Country Currency Switcher -->
+          <div class="currency-switcher" role="group" aria-label="Select country currency">
+            <button type="button" class="curr-btn active" data-currency="USD" data-cursor="USD">🇺🇸 USA ($)</button>
+            <button type="button" class="curr-btn" data-currency="CAD" data-cursor="CAD">🇨🇦 Canada (CA$)</button>
+            <button type="button" class="curr-btn" data-currency="GBP" data-cursor="GBP">🇬🇧 UK (£)</button>
+            <button type="button" class="curr-btn" data-currency="EUR" data-cursor="EUR">🇪🇺 Europe (€)</button>
+            <button type="button" class="curr-btn" data-currency="AUD" data-cursor="AUD">🇦🇺 Australia (A$)</button>
+          </div>
         </div>
 
         <div class="services-bento">
           <!-- 01 -->
-          <article class="card card-matte service-card reveal">
+          <article class="card card-matte service-card reveal" data-pkg-index="0">
             <div class="service-head">
               <span class="service-index">01</span>
-              <span class="save-badge">Save ₹2,000+</span>
+              <span class="save-badge safe-badge" data-pkg-save>✓ Safe · Save $250+</span>
             </div>
             <h3>High-Impact Landing Page &amp; Portfolio</h3>
             <div class="price-block">
-              <strong>₹7,999 – ₹11,999</strong>
-              <span>Standard Market Rate: ₹10,000 – ₹15,000</span>
+              <strong data-pkg-price>$199 – $399</strong>
+              <span class="cut-price" data-pkg-market>Agency Rate: $450 – $750</span>
             </div>
             <ul>
               <li><strong>Ideal For:</strong> Founders, creators, startups, and single-product launches.</li>
-              <li><strong>Included:</strong> Editorial hero architecture, smooth scroll reveals, 100% mobile responsiveness, and instant WhatsApp &amp; email lead routing.</li>
+              <li><strong>Included:</strong> Editorial hero architecture, smooth scroll reveals, 100% mobile responsiveness, and instant lead-capture routing.</li>
             </ul>
-            <button type="button" class="btn btn-light service-select-btn" data-select-service="01. High-Impact Landing Page & Portfolio (₹7,999 – ₹11,999)" data-cursor="BOOK">
-              Select Package →
-            </button>
+            <a href="#fiverr-profile" class="btn btn-safe" data-fiverr-link data-cursor="SAFE">
+              ✓ Safe Order via Fiverr ↗
+            </a>
           </article>
 
           <!-- 02 -->
-          <article class="card card-white service-card reveal">
+          <article class="card card-white service-card reveal" data-pkg-index="1">
             <div class="service-head">
               <span class="service-index">02</span>
-              <span class="save-badge badge-dark">Save ₹2,000+</span>
+              <span class="save-badge safe-badge" data-pkg-save>✓ Safe · Save $450+</span>
             </div>
-            <h3>Corporate &amp; Multi-Page Brand Website <em>(5–8 Pages)</em></h3>
+            <h3>Corporate &amp; Multi-Page Business Website <em>(5–8 Pages)</em></h3>
             <div class="price-block">
-              <strong>₹12,999 – ₹19,999</strong>
-              <span>Standard Market Rate: ₹15,000 – ₹23,000</span>
+              <strong data-pkg-price>$649 – $799</strong>
+              <span class="cut-price" data-pkg-market>Agency Rate: $1,100 – $1,500</span>
             </div>
             <ul>
               <li><strong>Ideal For:</strong> Manufacturers, real estate developers, agencies, and growing enterprises.</li>
               <li><strong>Included:</strong> Complete brand ecosystem (Home, About, Services, Showcase, Contact), refined typography, interactive galleries, and ultra-fast cloud deployment.</li>
             </ul>
-            <button type="button" class="btn btn-dark service-select-btn" data-select-service="02. Corporate & Multi-Page Brand Website (₹12,999 – ₹19,999)" data-cursor="BOOK">
-              Select Package →
-            </button>
+            <a href="#fiverr-profile" class="btn btn-safe" data-fiverr-link data-cursor="SAFE">
+              ✓ Safe Order via Fiverr ↗
+            </a>
           </article>
 
           <!-- 03 -->
-          <article class="card card-white service-card reveal">
+          <article class="card card-white service-card reveal" data-pkg-index="2">
             <div class="service-head">
               <span class="service-index">03</span>
-              <span class="save-badge badge-dark">Save ₹3,000+</span>
+              <span class="save-badge safe-badge" data-pkg-save>✓ Safe · Save $650+</span>
             </div>
             <h3>Clinic, Healthcare &amp; Appointment Suite</h3>
             <div class="price-block">
-              <strong>₹14,999 – ₹22,999</strong>
-              <span>Standard Market Rate: ₹18,000 – ₹26,000</span>
+              <strong data-pkg-price>$699 – $1,099</strong>
+              <span class="cut-price" data-pkg-market>Agency Rate: $1,350 – $1,950</span>
             </div>
             <ul>
               <li><strong>Ideal For:</strong> Doctors, aesthetic &amp; dental clinics, salons, and consultation practices.</li>
-              <li><strong>Included:</strong> Treatment catalogs, specialist profiles, frictionless appointment booking, and automated WhatsApp &amp; email notifications.</li>
+              <li><strong>Included:</strong> Treatment catalogs, specialist profiles, frictionless appointment booking, and automated booking notifications.</li>
             </ul>
-            <button type="button" class="btn btn-dark service-select-btn" data-select-service="03. Clinic, Healthcare & Appointment Suite (₹14,999 – ₹22,999)" data-cursor="BOOK">
-              Select Package →
-            </button>
+            <a href="#fiverr-profile" class="btn btn-safe" data-fiverr-link data-cursor="SAFE">
+              ✓ Safe Order via Fiverr ↗
+            </a>
           </article>
 
           <!-- 04 -->
-          <article class="card card-matte service-card service-featured reveal">
+          <article class="card card-matte service-card service-featured reveal" data-pkg-index="3">
             <div class="service-head">
               <span class="service-index">04</span>
-              <span class="save-badge badge-solid-light">Most Popular</span>
+              <span class="save-badge safe-badge" data-pkg-save>✓ Most Popular</span>
             </div>
             <h3>3D Scroll-Driven Product Experience</h3>
             <div class="price-block">
-              <strong>₹17,999 – ₹26,999</strong>
-              <span>Standard Market Rate: ₹20,000 – ₹30,000</span>
+              <strong data-pkg-price>$899 – $1,299</strong>
+              <span class="cut-price" data-pkg-market>Agency Rate: $1,650 – $2,400</span>
             </div>
             <ul>
               <li><strong>Ideal For:</strong> D2C electronics, luxury watches, eyewear, and flagship product drops.</li>
               <li><strong>Included:</strong> Frame-by-frame scroll-scrubbed motion, interactive colour &amp; finish configurator, multi-angle inspection, and direct order checkout.</li>
             </ul>
-            <button type="button" class="btn btn-light service-select-btn" data-select-service="04. 3D Scroll-Driven Product Experience (₹17,999 – ₹26,999)" data-cursor="BOOK">
-              Select Package →
-            </button>
+            <a href="#fiverr-profile" class="btn btn-safe" data-fiverr-link data-cursor="SAFE">
+              ✓ Safe Order via Fiverr ↗
+            </a>
           </article>
 
           <!-- 05 -->
-          <article class="card card-white service-card service-wide reveal">
+          <article class="card card-white service-card service-wide reveal" data-pkg-index="4">
             <div class="wide-inner">
               <div>
                 <div class="service-head">
                   <span class="service-index">05</span>
-                  <span class="save-badge badge-dark">Save ₹3,000+</span>
+                  <span class="save-badge safe-badge" data-pkg-save>✓ Safe · Save $1,000+</span>
                 </div>
                 <h3>Full-Scale E-Commerce &amp; Retail Flagship</h3>
                 <div class="price-block mb-0">
-                  <strong>₹21,999 – ₹34,999</strong>
-                  <span>Standard Market Rate: ₹25,000 – ₹38,000</span>
+                  <strong data-pkg-price>$1,199 – $1,799</strong>
+                  <span class="cut-price" data-pkg-market>Agency Rate: $2,200 – $3,200</span>
                 </div>
               </div>
               <ul class="mb-0">
                 <li><strong>Ideal For:</strong> Fine jewellery showrooms, saree &amp; couture labels, and multi-product stores.</li>
-                <li><strong>Included:</strong> Curated product catalog, smart category filtering, live shopping cart, WhatsApp/online checkout, and effortless inventory control.</li>
+                <li><strong>Included:</strong> Curated product catalog, smart category filtering, live shopping cart, online checkout, and effortless inventory control.</li>
               </ul>
               <div class="wide-cta">
-                <button type="button" class="btn btn-dark service-select-btn" data-select-service="05. Full-Scale E-Commerce & Retail Flagship (₹21,999 – ₹34,999)" data-cursor="BOOK">
-                  Select Package →
-                </button>
+                <a href="#fiverr-profile" class="btn btn-safe" data-fiverr-link data-cursor="SAFE">
+                  ✓ Safe Order via Fiverr ↗
+                </a>
               </div>
             </div>
           </article>
@@ -362,7 +369,7 @@
             Digital Flagships <em>Built to Sell.</em>
           </h2>
           <p class="section-desc ink-dark-muted">
-            Two flagship builds showcasing smooth transitions, live data, custom round cursors, and direct WhatsApp &amp; email conversion.
+            Two flagship builds showcasing smooth transitions, live data, custom round cursors, and high-converting user journeys.
           </p>
         </div>
 
@@ -371,7 +378,7 @@
           <div class="project-media">
             <div class="browser-chrome">
               <div class="dots"><span></span><span></span><span></span></div>
-              <a href="https://uday-made.vercel.app" target="_blank" rel="noopener">uday-made.vercel.app ↗</a>
+              <span>Case Study 01 · Jewellery Flagship</span>
             </div>
             <div class="project-stage" data-project="uday">
               <img src="assets/images/uday-made-1.jpg" alt="Uday's Made Home Preview" class="project-img active" data-index="0" data-cursor="ZOOM" />
@@ -388,20 +395,20 @@
           <div class="project-copy">
             <span class="proj-index">01 · Animated Jewellery Website</span>
             <h3>Uday’s Made</h3>
-            <p class="proj-link">uday-made.vercel.app</p>
+            <p class="proj-link">Luxury Bullion &amp; Bridal Showcase</p>
             <p>
-              Animated luxury jewellery website featuring Home, Gallery, Reviews, Owner story, and Contact &amp; Location map pages over an animated background. Includes daily live gold rates (10g) and silver rates (1kg), round custom cursor, refined typography, balanced thickness &amp; colour combination, and WhatsApp/email enquiry &amp; appointment booking.
+              Animated luxury jewellery website featuring Home, Gallery, Reviews, Owner story, and Contact &amp; Location map pages over an animated background. Includes daily live gold rates (10g) and silver rates (1kg), round custom cursor, refined typography, balanced thickness &amp; colour combination, and private showroom appointment booking.
             </p>
             <div class="tags-list">
               <span>Live Gold 10g &amp; Silver 1kg</span>
               <span>Animated BG</span>
               <span>Round Cursor</span>
               <span>Reviews &amp; Owner</span>
-              <span>WhatsApp &amp; Email</span>
+              <span>Appointment Booking</span>
             </div>
             <div class="proj-actions">
-              <a href="https://uday-made.vercel.app" target="_blank" rel="noopener" class="btn btn-dark" data-cursor="OPEN">Visit Live Site ↗</a>
-              <button type="button" class="btn btn-outline-dark service-select-btn" data-select-service="05. Full-Scale E-Commerce & Retail Flagship (₹21,999 – ₹34,999)">Build Similar</button>
+              <a href="#fiverr-profile" class="btn btn-dark" data-fiverr-link data-cursor="FIVERR">Order via Fiverr ↗</a>
+              <a href="#fiverr-profile" class="btn btn-outline-dark" data-fiverr-link data-cursor="FIVERR">Message on Fiverr ↗</a>
             </div>
           </div>
         </article>
@@ -411,7 +418,7 @@
           <div class="project-media">
             <div class="browser-chrome chrome-dark">
               <div class="dots"><span></span><span></span><span></span></div>
-              <a href="https://sony-graph.vercel.app" target="_blank" rel="noopener">sony-graph.vercel.app ↗</a>
+              <span>Case Study 02 · Acoustic Flagship</span>
             </div>
             <div class="project-stage" data-project="sony">
               <img src="assets/images/sony-graph-1.jpg" alt="Sony Graph Hero Preview" class="project-img active" data-index="0" data-cursor="ZOOM" />
@@ -428,41 +435,41 @@
           <div class="project-copy">
             <span class="proj-index index-light">02 · 3D Headphone Product Experience</span>
             <h3>Sony Graph</h3>
-            <p class="proj-link link-light">sony-graph.vercel.app</p>
+            <p class="proj-link link-light">3D Scroll-Scrubbed Audio Showcase</p>
             <p>
-              High-end animated Sony headphone showcase with splashy white–black gradient, multiple colour finishes, satisfying round cursor, Home, About Product, Service &amp; Cart pages, multi-angle photography, smooth transitions, enquiry form, and an order system connected directly to WhatsApp and email.
+              High-end animated Sony headphone showcase with splashy white–black gradient, multiple colour finishes, satisfying round cursor, Home, About Product, Service &amp; Cart pages, multi-angle photography, smooth transitions, and a complete interactive cart &amp; checkout flow.
             </p>
             <div class="tags-list tags-light">
               <span>Multi-Colour Finishes</span>
               <span>White-Black Gradient</span>
               <span>Multi-Angle Photos</span>
               <span>Round Cursor</span>
-              <span>Cart &amp; Orders</span>
+              <span>Cart &amp; Checkout</span>
             </div>
             <div class="proj-actions">
-              <a href="https://sony-graph.vercel.app" target="_blank" rel="noopener" class="btn btn-light" data-cursor="OPEN">Visit Live Site ↗</a>
-              <button type="button" class="btn btn-outline-light service-select-btn" data-select-service="04. 3D Scroll-Driven Product Experience (₹17,999 – ₹26,999)">Build Similar</button>
+              <a href="#fiverr-profile" class="btn btn-light" data-fiverr-link data-cursor="FIVERR">Order via Fiverr ↗</a>
+              <a href="#fiverr-profile" class="btn btn-outline-light" data-fiverr-link data-cursor="FIVERR">Message on Fiverr ↗</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== ENQUIRE NOW (MATTE BLACK BAND + 3D MASTER CARD) ==================== -->
+    <!-- ==================== ORDER ON FIVERR (MATTE BLACK BAND + 3D MASTER CARD) ==================== -->
     <section class="section section-dark enquiry-section" id="enquiry">
       <div class="container">
         <div class="section-header center reveal">
-          <span class="section-tag tag-light">04 · Enquire Now</span>
+          <span class="section-tag tag-light">04 · Order via Fiverr</span>
           <h2 class="section-title ink-light">
             Let’s Build Something <em>Unforgettable.</em>
           </h2>
           <p class="section-desc ink-light-muted">
-            Direct submission to <strong>klicksyte.in@gmail.com</strong> via Web3Forms, or start instantly on WhatsApp <strong>+91 8860423347</strong>.
+            All consultations, custom offers, milestone payments, and ongoing support are handled securely through <strong>Fiverr</strong>.
           </p>
         </div>
 
         <div class="enquiry-layout">
-          <!-- Left Column: 3D Rotating Founder Master Card + Direct Contact -->
+          <!-- Left Column: 3D Rotating Founder Master Card + Fiverr Guarantee -->
           <div class="enquiry-left reveal">
             <div class="card-stage" id="cardStage" data-cursor="DRAG 3D" title="Hover, drag, or tap to inspect both sides">
               <div class="master-card-3d" id="masterCard">
@@ -500,13 +507,13 @@
                       <span class="verified-chip">✓ VERIFIED FOUNDER</span>
                       <span class="id-code">KS · 001</span>
                     </div>
-                    <h4 class="back-title">Direct Founder Access</h4>
+                    <h4 class="back-title">Direct Fiverr Studio</h4>
                     <p class="back-quote">“Clicks create opportunities.”</p>
 
                     <div class="back-rows">
-                      <div><span>EMAIL</span><strong>klicksyte.in@gmail.com</strong></div>
-                      <div><span>WHATSAPP</span><strong>+91 8860423347</strong></div>
-                      <div><span>CARE</span><strong>5 Rounds · 2 Mo Free Care</strong></div>
+                      <div><span>ORDER</span><strong>Exclusively via Fiverr</strong></div>
+                      <div><span>CARE</span><strong>5 Revisions · 2 Mo Free Maintenance</strong></div>
+                      <div><span>DELIVERY</span><strong>2–3 Days Express</strong></div>
                     </div>
 
                     <div class="back-bottom">
@@ -524,85 +531,66 @@
 
             <div class="card card-matte contact-mini-card">
               <div class="mini-row">
-                <small>Direct Email</small>
-                <a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a>
+                <small>Platform</small>
+                <span>Exclusively via Fiverr</span>
               </div>
               <div class="mini-row">
-                <small>Phone / WhatsApp</small>
-                <a href="https://wa.me/918860423347" target="_blank" rel="noopener">+91 8860423347</a>
+                <small>Included Care</small>
+                <span>5 Revisions · 2 Mo Free Maintenance</span>
               </div>
               <div class="mini-row no-border">
                 <small>Protection Policy</small>
-                <button type="button" class="inline-policy-light" data-open-policy>50/50 · 40% Refund · Online NOC →</button>
+                <button type="button" class="inline-policy-light" data-open-policy>Fiverr Escrow · Buyer Protection →</button>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Crisp White Enquiry Form with Black Ink -->
-          <form class="card card-white enquiry-form reveal" id="enquiryForm" novalidate>
-            <input type="hidden" name="access_key" id="web3AccessKey" value="dc54d605-4b15-4e91-a461-ad18f4592021" />
-            <input type="hidden" name="subject" value="New Project Enquiry — klicksyte.in" />
-            <input type="hidden" name="from_name" value="klicksyte.in Portfolio" />
-            <input type="hidden" name="to" value="klicksyte.in@gmail.com" />
-            <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
-
+          <!-- Right Column: Crisp White Fiverr Order Card (Replaces Contact Form) -->
+          <div class="card card-white fiverr-order-card reveal" id="fiverr-profile">
             <div class="form-head">
-              <h3>Start Your Build</h3>
-              <p>2–3 days express delivery after our 1-on-1 discovery call.</p>
+              <span class="section-tag tag-dark">Fiverr Verified Studio</span>
+              <h3>Start Your Build on Fiverr</h3>
+              <p>2–3 days express delivery with Fiverr Payment Protection &amp; 5 rounds of design polish.</p>
             </div>
 
-            <div class="form-grid">
-              <div class="field">
-                <label for="enqName">Full Name *</label>
-                <input type="text" id="enqName" name="name" placeholder="Rahul Sharma" required />
+            <div class="fiverr-steps">
+              <div class="f-step">
+                <span class="f-num">01</span>
+                <div>
+                  <strong>Message on Fiverr</strong>
+                  <p>Share your brand vision, pages needed, and preferred package via Fiverr Inbox.</p>
+                </div>
               </div>
-              <div class="field">
-                <label for="enqPhone">Phone / WhatsApp *</label>
-                <input type="tel" id="enqPhone" name="phone" placeholder="+91 98765 43210" required />
+              <div class="f-step">
+                <span class="f-num">02</span>
+                <div>
+                  <strong>Receive Custom Fiverr Offer</strong>
+                  <p>We align on scope and send a tailored Fiverr order backed by Fiverr Escrow.</p>
+                </div>
               </div>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="enqEmail">Email Address *</label>
-                <input type="email" id="enqEmail" name="email" placeholder="you@brand.com" required />
-              </div>
-              <div class="field">
-                <label for="enqService">Package *</label>
-                <select id="enqService" name="service" required>
-                  <option value="">Choose a package…</option>
-                  <option value="01. High-Impact Landing Page & Portfolio (₹7,999 – ₹11,999)">01. High-Impact Landing Page &amp; Portfolio (₹7,999 – ₹11,999)</option>
-                  <option value="02. Corporate & Multi-Page Brand Website (₹12,999 – ₹19,999)">02. Corporate &amp; Multi-Page Brand Website (₹12,999 – ₹19,999)</option>
-                  <option value="03. Clinic, Healthcare & Appointment Suite (₹14,999 – ₹22,999)">03. Clinic, Healthcare &amp; Appointment Suite (₹14,999 – ₹22,999)</option>
-                  <option value="04. 3D Scroll-Driven Product Experience (₹17,999 – ₹26,999)">04. 3D Scroll-Driven Product Experience (₹17,999 – ₹26,999)</option>
-                  <option value="05. Full-Scale E-Commerce & Retail Flagship (₹21,999 – ₹34,999)">05. Full-Scale E-Commerce &amp; Retail Flagship (₹21,999 – ₹34,999)</option>
-                  <option value="Custom Website / AI Chatbot Integration">Custom Website / AI Chatbot Integration</option>
-                </select>
+              <div class="f-step">
+                <span class="f-num">03</span>
+                <div>
+                  <strong>2–3 Days Delivery &amp; 2 Mo Care</strong>
+                  <p>Review your live flagship, enjoy 5 revision rounds, and 2 months free bug support.</p>
+                </div>
               </div>
             </div>
-
-            <div class="field">
-              <label for="enqMessage">Project Details *</label>
-              <textarea id="enqMessage" name="message" rows="4" placeholder="Tell us about your website vision, pages, features, or chatbot goals…" required></textarea>
-            </div>
-
-            <label class="policy-check">
-              <input type="checkbox" id="enqPolicy" required checked />
-              <span>I agree to the <button type="button" class="inline-link" data-open-policy>Privacy Policy, Project Terms &amp; Client Protection Policy</button>.</span>
-            </label>
-
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-dark btn-lg" id="submitBtn" data-cursor="SEND">
-                <span>Send Enquiry</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              </button>
-              <button type="button" class="btn btn-outline-dark btn-lg" id="whatsappSendBtn" data-cursor="CHAT">
-                Send via WhatsApp
-              </button>
+              <a href="#fiverr-profile" class="btn btn-dark btn-lg" data-fiverr-link data-cursor="FIVERR">
+                Order via Fiverr ↗
+              </a>
+              <a href="#fiverr-profile" class="btn btn-outline-dark btn-lg" data-fiverr-link data-cursor="FIVERR">
+                Message on Fiverr ↗
+              </a>
             </div>
-          </form>
+
+            <div class="fiverr-policy-note">
+              <span>All payments, revisions &amp; support happen securely through Fiverr.</span>
+              <button type="button" class="inline-link" data-open-policy>Read Privacy Policy &amp; Terms</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -623,7 +611,7 @@
         <a href="#home">Home</a>
         <a href="#services">Services</a>
         <a href="#work">Our Work</a>
-        <a href="#enquiry">Enquire Now</a>
+        <a href="#fiverr-profile" data-fiverr-link>Order via Fiverr ↗</a>
         <button type="button" class="footer-policy-btn" data-open-policy>Privacy Policy &amp; Terms</button>
       </div>
 
@@ -631,75 +619,67 @@
     </div>
   </footer>
 
-  <!-- Floating Minimal WhatsApp Pill -->
-  <a href="https://wa.me/918860423347?text=Hi%20Uday%2C%20I%20visited%20klicksyte.in%20and%20want%20to%20start%20a%20project!" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp" data-cursor="CHAT">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.15-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
-    <span>WhatsApp</span>
-  </a>
-
   <!-- ==================== PRIVACY POLICY & PROJECT TERMS MODAL ==================== -->
   <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" hidden>
     <div class="modal-panel">
       <div class="modal-header">
         <div>
           <span class="section-tag tag-dark">Privacy Policy &amp; Terms</span>
-          <h2 id="policyTitle">Project Terms, Maintenance &amp; Client Protection Policy</h2>
+          <h2 id="policyTitle">Project Terms, Maintenance &amp; Fiverr Buyer Protection</h2>
         </div>
         <button type="button" class="modal-close" id="closePolicyBtn" aria-label="Close policy">✕</button>
       </div>
 
       <div class="modal-body">
         <p class="policy-intro">
-          At <strong>klicksyte.in</strong>, we operate with complete transparency, mutual trust, and clear service boundaries. Before initiating your project, please review our collaboration, maintenance, and security policy:
+          At <strong>klicksyte.in</strong>, all orders, communications, payments, and after-care support happen <strong>exclusively and securely through Fiverr</strong> in full compliance with Fiverr Terms of Service.
         </p>
 
         <div class="policy-block">
-          <h3>1. Pre-Project Discovery Call &amp; Delivery Timeline</h3>
+          <h3>1. Fiverr Consultation &amp; Express Delivery Timeline</h3>
           <ul>
-            <li><strong>1-on-1 Consultation First:</strong> Before any design or development starts, we connect on a scheduled phone or video call to discuss your website vision, portfolio structure, required features, and project scope.</li>
-            <li><strong>2–3 Days Express Delivery:</strong> Once all requirements and brand assets (photos/text) are finalized on our call, your website is built and delivered within 2–3 days.</li>
+            <li><strong>Fiverr Inbox Discovery:</strong> Before ordering, we align on your website vision, structure, features, and project scope via Fiverr messages or Fiverr Zoom call.</li>
+            <li><strong>2–3 Days Express Delivery:</strong> Once your requirements and brand assets (photos/text) are submitted on the Fiverr order page, your website is built and delivered within 2–3 days.</li>
           </ul>
         </div>
 
         <div class="policy-block">
-          <h3>2. Payment &amp; Refund Policy (50% / 50%)</h3>
+          <h3>2. Payments &amp; Fiverr Buyer Protection</h3>
           <ul>
-            <li><strong>50% Advance Payment:</strong> A 50% upfront payment is required after our discovery call to initiate the project.</li>
-            <li><strong>50% Final Payment:</strong> The remaining 50% balance is payable only after the website is completed and reviewed by you prior to final live handover.</li>
-            <li><strong>Cancellation &amp; 40% Refund Guarantee:</strong> If you decide to cancel the project after making the advance payment and do not wish to proceed with the build, 40% of the total project value (out of your 50% advance) will be refunded—retaining only a nominal 10% consultation and setup fee.</li>
+            <li><strong>100% Secure Fiverr Escrow:</strong> All payments are processed securely through Fiverr. Funds are only released once your order is delivered and accepted by you on Fiverr.</li>
+            <li><strong>Cancellations &amp; Refunds:</strong> Handled transparently in accordance with Fiverr’s Order Cancellation &amp; Buyer Protection policies.</li>
           </ul>
         </div>
 
         <div class="policy-block">
-          <h3>3. Revisions &amp; Content Updates (5 Rounds + 7-Day Post-Launch Window)</h3>
+          <h3>3. Revisions &amp; Content Updates (5 Rounds + 7-Day Window)</h3>
           <ul>
-            <li><strong>What’s Covered:</strong> All content and visual adjustments—including changing text, updating blogs, uploading or replacing photos, and making Admin Panel updates—are covered under your 5 complimentary revision rounds and for 7 days after launch.</li>
-            <li><strong>Direct Support:</strong> For any content changes within 7 days of delivery, contact us directly via Email (<a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a>) or WhatsApp (<a href="https://wa.me/918860423347" target="_blank" rel="noopener">+91 8860423347</a>).</li>
+            <li><strong>What’s Covered:</strong> Text changes, blog updates, photo replacements, and visual polish are covered under your 5 complimentary revision rounds and for 7 days after Fiverr delivery.</li>
+            <li><strong>Fiverr Support:</strong> Request any revisions directly through your active Fiverr order page or Fiverr Inbox.</li>
           </ul>
         </div>
 
         <div class="policy-block">
           <h3>4. 2 Months Free Technical Maintenance</h3>
           <ul>
-            <li><strong>What’s Covered:</strong> Every project includes 2 full months of free technical maintenance from the launch date.</li>
-            <li><strong>Technical Scope:</strong> This covers technical bugs and functional issues—such as fixing 404 Not Found errors, broken links, non-working buttons, or form submission issues—ensuring your website stays live and functional at all times. <em>(Note: Major new pages or new feature additions after 7 days are quoted separately.)</em></li>
+            <li><strong>What’s Covered:</strong> Every project includes 2 full months of free technical maintenance from delivery via Fiverr Inbox.</li>
+            <li><strong>Technical Scope:</strong> Covers technical bugs and functional issues—such as fixing 404 Not Found errors, broken links, non-working buttons, or form issues. <em>(Major new pages or feature additions after 7 days are quoted via a custom Fiverr offer.)</em></li>
           </ul>
         </div>
 
         <div class="policy-block">
-          <h3>5. Account Access, Password Sharing &amp; Online NOC Agreement</h3>
+          <h3>5. Domain, Hosting Ownership &amp; Zero-Misuse Guarantee</h3>
           <ul>
-            <li><strong>Domain, Hosting &amp; Technical Access:</strong> Domain and hosting charges are paid separately by the client (100% client ownership). Since we engineer and maintain your website, sharing required account credentials (such as hosting/domain/admin login) allows us to deploy updates and perform future maintenance seamlessly.</li>
-            <li><strong>Online NOC &amp; Zero-Misuse Guarantee:</strong> To ensure complete security and peace of mind, an Online NOC (Non-Disclosure &amp; Access Authorization Agreement) is signed between klicksyte.in and the client before access is shared. Your credentials are strictly protected, never shared with any third party, and used solely for authorized website maintenance and updates.</li>
+            <li><strong>100% Client Ownership:</strong> Domain and hosting charges are paid directly by the client to their provider so brand assets remain permanently yours.</li>
+            <li><strong>Strict Confidentiality:</strong> Any deployment credentials shared inside your private Fiverr order page are strictly protected, never shared with any third party, and used solely for authorized deployment and maintenance.</li>
           </ul>
         </div>
 
         <div class="policy-contact">
-          <strong>Direct Founder Contact &amp; Support</strong>
+          <strong>Order &amp; Support Channel</strong>
           <ul>
             <li>Founder: Uday Pandey (klicksyte.in)</li>
-            <li>Email: <a href="mailto:klicksyte.in@gmail.com">klicksyte.in@gmail.com</a></li>
-            <li>Phone / WhatsApp: <a href="tel:+918860423347">+91 8860423347</a></li>
+            <li>Communication &amp; Orders: Exclusively via Fiverr Inbox &amp; Fiverr Order Page</li>
           </ul>
         </div>
       </div>
